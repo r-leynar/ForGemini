@@ -1,0 +1,55 @@
+prefix: "<gradient:#9F00FF:#8000FF>[VesperiaStars]</gradient>"
+
+commands:
+  balance:
+    message: "<prefix> <white>Ваш баланс: <gradient:#9F00FF:#8000FF>{balance} ✯</gradient>"
+  withdraw:
+    success: "<prefix> <green>Вы получили {amount} ✯"
+    no_space: "<prefix> <red>Недостаточно места в инвентаре!"
+    insufficient_balance: "<prefix> <red>Недостаточно звезд!"
+  deposit:
+    success: "<prefix> <green>Вы зачислили {amount} ✯ на баланс!"
+    no_item: "<prefix> <red>Вы должны держать звезду Vesperia в руке!"
+    invalid_item: "<prefix> <red>Это не звезда Vesperia!"
+  shop:
+    opened: "<prefix> <green>Магазин открыт!"
+  toggle:
+    enabled: "<prefix> <green>Видимость чужой косметики отключена!"
+    disabled: "<prefix> <green>Видимость чужой косметики включена!"
+
+errors:
+  player_not_found: "<prefix> <red>Игрок '{player}' не найден!"
+  invalid_amount: "<prefix> <red>Неверная сумма!"
+  invalid_number: "<prefix> <red>Неверное число: {value}"
+  no_permission: "<prefix> <red>У вас нет прав!"
+  config_reload_error: "<prefix> <red>Ошибка при перезагрузке конфигурации!"
+  usage: "<prefix> <yellow>Использование: {usage}"
+
+cosmetics:
+  purchased: "<prefix> <green>Косметика '{cosmetic}' куплена на {duration}!"
+  activated: "<prefix> <green>Косметика '{cosmetic}' активирована на {duration}!"
+  deactivated: "<prefix> <yellow>Косметика '{cosmetic}' деактивирована!"
+  expired: "<prefix> <yellow>Ваша косметика '{cosmetic}' истекла!"
+  already_active: "<prefix> <yellow>Эта косметика уже активна!"
+  not_purchased: "<prefix> <red>Вы не купили эту косметику!"
+  insufficient_balance: "<prefix> <red>Недостаточно звезд для покупки! Нужно: {amount} ✯"
+
+drops:
+  star_protected: "<prefix> <yellow>Эта звезда защищена для {player} еще {time} секунд!"
+  star_collected: "<prefix> <green>Вы получили {amount} ✯!"
+  star_broadcast: "<gradient:#9F00FF:#8000FF>✧ {message} ✧</gradient>"
+
+admin:
+  give_success: "<prefix> <green>Выдано {amount} ✯ игроку {player}"
+  take_success: "<prefix> <green>Забрано {amount} ✯ у игрока {player}"
+  set_success: "<prefix> <green>Баланс игрока {player} установлен на {amount} ✯"
+  giveitem_success: "<prefix> <green>Выдан предмет игроку {player}"
+  unlock_success: "<prefix> <green>Косметика '{cosmetic}' разблокирована для {player}"
+  reload_success: "<prefix> <green>Конфигурация перезагружена!"
+  star_spawned: "<prefix> <green>Звезда (<gradient:#9F00FF:#8000FF>{amount} ✯</gradient>) заспавнена перед вами!"
+  star_spawned_for: "<prefix> <green>Звезда (<gradient:#9F00FF:#8000FF>{amount} ✯</gradient>) заспавнена для игрока {player}!"
+  cleardb_success: "<prefix> <green>Все данные из базы данных успешно удалены!"
+  cleardb_error: "<prefix> <red>Ошибка при очистке базы данных!"
+  clearplayer_success: "<prefix> <green>Все данные игрока {player} успешно удалены!"
+  clearplayer_error: "<prefix> <red>Ошибка при очистке данных игрока!"
+

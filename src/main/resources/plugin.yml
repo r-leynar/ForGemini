@@ -1,0 +1,54 @@
+name: VesperiaStars
+version: 1.0.0
+main: ru.vesperia.economy.VesperiaEconomy
+api-version: 1.21
+author: VesperiaTeam
+description: Custom economy plugin with cosmetics and boss drop system
+
+depend: [Vault, PlaceholderAPI, ProtocolLib]
+
+commands:
+  stars:
+    description: Main command for VesperiaStars
+    usage: /<command> [subcommand]
+    aliases: [vesperia, vs]
+  vshop:
+    description: Open the cosmetics shop
+    usage: /<command>
+    aliases: [shop]
+
+permissions:
+  vesperia.use:
+    description: Use VesperiaStars commands
+    default: true
+  vesperia.shop:
+    description: Open the cosmetics shop
+    default: true
+  vesperia.withdraw:
+    description: Withdraw stars to physical items
+    default: true
+  vesperia.admin:
+    description: Admin commands (give, take, set, reload, etc.)
+    default: op
+  vesperia.cosmetic.*:
+    description: Access to all cosmetics
+    default: false
+  vesperia.rarity.*:
+    description: Access to all rarities
+    default: false
+  vesperia.category.*:
+    description: Access to all categories
+    default: false
+  vesperia.cosmetic.wings.*:
+    description: Access to all wings
+    default: false
+  vesperia.cosmetic.legs.*:
+    description: Access to all leg auras
+    default: false
+  vesperia.cosmetic.body.*:
+    description: Access to all body auras
+    default: false
+  vesperia.cosmetic.trail.*:
+    description: Access to all trails
+    default: false
+

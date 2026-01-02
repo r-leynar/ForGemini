@@ -1,0 +1,59 @@
+# ==========================================
+#         Vesperia Stars | Configuration
+# ==========================================
+
+# Настройки хранилища данных
+# Рекомендую SQLite для одного режима, MySQL для сети серверов.
+database:
+  type: SQLITE # Варианты: SQLITE, MYSQL
+  host: "localhost"
+  port: 3306
+  database: "vesperia_stars"
+  username: "root"
+  password: "password"
+  table_prefix: "vesperia_"
+
+# Основные настройки
+settings:
+  debug: false # Включить логгирование в консоль (для тестов)
+  language: ru # Язык сообщений (создастся файл messages_ru.yml)
+
+# Настройка Валют
+currencies:
+  # Настройка Звёздочек (Premium Currency)
+  stars:
+    enabled: true
+    # Имя для чата и сообщений (поддержка MiniMessage/Gradients)
+    display_name: "<gradient:#9F00FF:#8000FF>Звёздочки</gradient>" 
+    symbol: "✯"
+    # Формат чисел (0 = целые числа, 2 = 10.50)
+    decimals: 0 
+    # Максимальный баланс (для защиты от взломов)
+    max_balance: 1000000
+    
+    # Физический предмет (для /stars withdraw)
+    physical_item:
+      material: NETHER_STAR
+      name: "<gradient:#9F00FF:#8000FF>✧ Звезда Vesperia ✧</gradient>"
+      lore:
+        - ""
+        - "<gray>Редкая валюта, наполненная"
+        - "<gray>силой поверженных монстров."
+        - ""
+        - "<dark_purple>Нажми ПКМ, чтобы пополнить баланс."
+      glow: true # Свечение (Enchant effect)
+      custom_model_data: 1001 # Для ресурспака (если будет в будущем)
+
+  # Настройка Долларов ($) - Vault Economy
+  # Если true - плагин сам управляет долларами (заменяет Essentials Economy).
+  # Если false - плагин просто использует Vault для проверки баланса в магазине.
+  dollars:
+    handle_economy: false # Рекомендую false, если у тебя уже есть Essentials
+    symbol: "$"
+    format: "#,##0.00"
+
+# Плейсхолдеры (PlaceholderAPI)
+# %vesperia_stars% - баланс звезд
+# %vesperia_stars_formatted% - баланс красиво (1.5k)
+# %vesperia_balance% - баланс долларов
+

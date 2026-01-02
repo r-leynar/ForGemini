@@ -1,0 +1,54 @@
+# ==========================================
+#          Система Дропа (PVE)
+# ==========================================
+
+mechanics:
+  # Настройки физического предмета, когда он лежит на земле
+  physical_item:
+    prevent_fire: true   # Звезда не сгорит в лаве (актуально для Незера/Энда)
+    prevent_blast: true  # Звезда не взорвется от крипера/динамита
+    prevent_despawn: true # Звезда не исчезнет через 5 минут (будет лежать, пока не подберут)
+    glowing: true        # Эффект свечения (Glow)
+
+  # Настройка анимации "Вознесения" (Стадия 2)
+  ascension:
+    enabled: true
+    duration_ticks: 30   # Время анимации (30 тиков = 1.5 секунды)
+    lift_height: 2.0     # На сколько блоков звезда поднимется над головой
+    spin_speed: 20       # Скорость вращения
+    protection_duration: 30 # Время защиты для топ дамагера (в секундах)
+    
+    # Звук во время "зарядки" (нарастающий писк)
+    sound_charge: BLOCK_NOTE_BLOCK_CHIME
+    # Звук в момент зачисления (взрыв салюта)
+    sound_finish: ENTITY_PLAYER_LEVELUP
+    # Партикл финала
+    particle_finish: EXPLOSION
+
+# Список мобов и шансы
+sources:
+  # Убийство Дракона Края
+  ENDER_DRAGON:
+    enabled: true
+    min_amount: 1
+    max_amount: 3
+    chance: 100.0
+    # Сообщение в чат всем (Broadcast), или пустое "" чтобы выключить
+    broadcast_message: "<gradient:#9F00FF:#8000FF>✧ Дракон повержен! Звёзды Vesperia рассыпались по Энду! ✧</gradient>"
+    
+  # Убийство Вардена
+  WARDEN:
+    enabled: true
+    min_amount: 2
+    max_amount: 5
+    chance: 100.0
+    broadcast_message: "<gradient:#9F00FF:#8000FF>✧ Варден уничтожен! Храбрец получил награду! ✧</gradient>"
+
+  # Можно добавить и других мобов, например Wither
+  WITHER:
+    enabled: false # Пока выключено
+    min_amount: 1
+    max_amount: 1
+    chance: 50.0
+    broadcast_message: ""
+

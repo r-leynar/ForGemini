@@ -1,0 +1,1230 @@
+# ==========================================
+#         Настройка Косметики
+# ==========================================
+
+# Глобальные настройки движка косметики
+engine:
+  # Обновлять позицию партиклов каждые N тиков. 
+  # Меньше = плавнее, но больше нагрузка. 4 - оптимально.
+  update_rate_ticks: 4
+  
+  # Максимальное количество активных эффектов на игрока.
+  # Ставим 4, так как у нас 4 категории.
+  max_active_effects: 4
+
+  # Скрывать ли эффекты, если игрок в невидимости.
+  hide_on_vanish: true
+
+  # Скрывать ли эффекты, если игрок в режиме спектатора.
+  hide_on_spectate: true
+
+# Настройки GUI Магазина
+shop:
+  title: "<gradient:#9F00FF:#8000FF>Магазин Vesperia</gradient>"
+  # Стиль фона (можно добавить больше вариантов в будущем)
+  fillers:
+    style_1: "PURPLE_STAINED_GLASS_PANE"
+    style_2: "MAGENTA_STAINED_GLASS_PANE"
+  
+  # Скидка на покупку на неделю (в процентах)
+  weekly_discount: 10
+  # Округление цены после скидки (FLOOR - вниз, CEILING - вверх, ROUND - математическое)
+  rounding_mode: FLOOR
+
+# ==========================================
+#          Список Товаров
+# ==========================================
+
+# Категория 1: Крылья (Wings) - За спиной
+wings:
+  # Common
+  angel:
+    enabled: true
+    name: "&f&lАнгельские Крылья"
+    rarity: COMMON
+    description:
+      - ""
+      - "<gray>Простые и изящные крылья,"
+      - "<gray>сотканные из света."
+    icon:
+      type: PLAYER_HEAD
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjg4M2E1ODNlNGQ0NGE5MTg4MDIxNmU5Mjk4ODEyY2VjY2Y1NDYwYzg2Y2Y4NjI3NjQ2YmY2MjRmNzk4YjEifX19"
+    particle: END_ROD
+    shape: WINGS_STATIC
+    price:
+      1_day: 5
+      7_days: 31
+
+  demon:
+    enabled: true
+    name: "&c&lДемонические Крылья"
+    rarity: COMMON
+    description:
+      - ""
+      - "<red>Крылья из адского пламени."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: REDSTONE
+    shape: WINGS_STATIC
+    price:
+      1_day: 5
+      7_days: 31
+
+  fairy:
+    enabled: true
+    name: "&d&lКрылья Феи"
+    rarity: COMMON
+    description:
+      - ""
+      - "<pink>Нежные розовые крылья."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: REDSTONE
+    shape: WINGS_STATIC
+    price:
+      1_day: 5
+      7_days: 31
+
+  butterfly:
+    enabled: true
+    name: "&e&lКрылья Бабочки"
+    rarity: COMMON
+    description:
+      - ""
+      - "<yellow>Яркие оранжево-желтые крылья."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: FIREWORK
+    shape: WINGS_ANIMATED
+    price:
+      1_day: 5
+      7_days: 31
+
+  bat:
+    enabled: true
+    name: "&8&lКрылья Летучей Мыши"
+    rarity: COMMON
+    description:
+      - ""
+      - "<dark_gray>Темные крылья ночи."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: SMOKE_LARGE
+    shape: WINGS_STATIC
+    price:
+      1_day: 5
+      7_days: 31
+
+  # Epic
+  ice_dragon:
+    enabled: true
+    name: "&b&lКрылья Ледяного Дракона"
+    rarity: EPIC
+    description:
+      - ""
+      - "<aqua>Голубые и белые крылья дракона."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: SNOWFLAKE
+    particle_secondary: END_ROD
+    shape: WINGS_ANIMATED
+    price:
+      1_day: 25
+      7_days: 158
+
+  phoenix:
+    enabled: true
+    name: "&6&lКрылья Феникса"
+    rarity: EPIC
+    description:
+      - ""
+      - "<gold>Огненные крылья возрождения."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: FLAME
+    particle_secondary: FIREWORK
+    shape: WINGS_ANIMATED
+    price:
+      1_day: 25
+      7_days: 158
+
+  vampire:
+    enabled: true
+    name: "&4&lКрылья Вампира"
+    rarity: EPIC
+    description:
+      - ""
+      - "<dark_red>Красные крылья с черным дымом."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: REDSTONE
+    particle_secondary: SMOKE_LARGE
+    shape: WINGS_ANIMATED
+    price:
+      1_day: 25
+      7_days: 158
+
+  nature:
+    enabled: true
+    name: "&a&lКрылья Природы"
+    rarity: EPIC
+    description:
+      - ""
+      - "<green>Зеленые крылья с листвой."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: VILLAGER_HAPPY
+    particle_secondary: COMPOSTER
+    shape: WINGS_ANIMATED
+    price:
+      1_day: 25
+      7_days: 158
+
+  cyber:
+    enabled: true
+    name: "&b&lКибер Крылья"
+    rarity: EPIC
+    description:
+      - ""
+      - "<aqua>Неоново-голубые электрические крылья."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: ELECTRIC_SPARK
+    shape: WINGS_ANIMATED
+    price:
+      1_day: 25
+      7_days: 158
+
+  # Mythic
+  bone_wings:
+    enabled: true
+    name: "&f&lКостяные Крылья"
+    rarity: MYTHIC
+    description:
+      - ""
+      - "<white>Крылья из костей."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: WHITE_ASH
+    shape: WINGS_STATIC
+    price:
+      1_day: 50
+      7_days: 315
+
+  void_lord:
+    enabled: true
+    name: "&5&lКрылья Повелителя Пустоты"
+    rarity: MYTHIC
+    description:
+      - ""
+      - "<dark_purple>Фиолетовые крылья с эндер частицами."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: PORTAL
+    particle_secondary: END_ROD
+    shape: WINGS_ANIMATED
+    price:
+      1_day: 50
+      7_days: 315
+
+  clockwork:
+    enabled: true
+    name: "&6&lМеханические Крылья"
+    rarity: MYTHIC
+    description:
+      - ""
+      - "<gold>Стимпанк крылья."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: ENCHANTMENT_TABLE
+    shape: WINGS_ANIMATED
+    price:
+      1_day: 50
+      7_days: 315
+
+  glitch:
+    enabled: true
+    name: "&d&lГлитч Крылья"
+    rarity: MYTHIC
+    description:
+      - ""
+      - "<light_purple>Крылья меняющие цвет."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: REDSTONE
+    shape: WINGS_ANIMATED
+    price:
+      1_day: 50
+      7_days: 315
+
+  infected:
+    enabled: true
+    name: "&a&lЗараженные Крылья"
+    rarity: MYTHIC
+    description:
+      - ""
+      - "<green>Ядовито-зеленые крылья со слизью."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: SLIME
+    particle_secondary: VILLAGER_HAPPY
+    shape: WINGS_ANIMATED
+    price:
+      1_day: 50
+      7_days: 315
+
+  # Divine
+  vesperia_god:
+    enabled: true
+    name: "<gradient:#9F00FF:#FFD700>&lКрылья Бога Vesperia</gradient>"
+    rarity: DIVINE
+    description:
+      - ""
+      - "<gradient:#9F00FF:#FFD700>Градиентные крылья с искрами."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: END_ROD
+    particle_secondary: FIREWORK
+    shape: WINGS_ANIMATED
+    price:
+      1_day: 100
+      7_days: 630
+
+  seraphim:
+    enabled: true
+    name: "&f&lКрылья Серафима"
+    rarity: DIVINE
+    description:
+      - ""
+      - "<white>6 крыльев из чистого света."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: GLOW
+    particle_secondary: FLASH
+    shape: WINGS_ANIMATED
+    price:
+      1_day: 100
+      7_days: 630
+
+  galaxy:
+    enabled: true
+    name: "<gradient:#00008B:#FFFFFF>&lГалактические Крылья</gradient>"
+    rarity: DIVINE
+    description:
+      - ""
+      - "<dark_purple>Темно-синие крылья с белыми звездами."
+    icon:
+      type: PLAYER_HEAD
+      texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjU3MzE5OTgxMjM4ZDY2OTg4OTIzMmI4YjI5ZDY0NzJmYjhlNzM3YWY5YWE0YmRiYzZkYjMyNjA0YTIwNTE5OCJ9fX9"
+    particle: SOUL_FIRE_FLAME
+    particle_secondary: TOTEM
+    shape: WINGS_ANIMATED
+    price:
+      1_day: 100
+      7_days: 630
+
+# Категория 2: Ауры Ног (Legs) - На полу
+legs:
+  # Common
+  dust:
+    enabled: true
+    name: "&7&lПыль"
+    rarity: COMMON
+    description:
+      - ""
+      - "<gray>Просто пыль от ботинок."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: CLOUD
+    shape: LEGS_AURA
+    price:
+      1_day: 3
+      7_days: 19
+
+  water:
+    enabled: true
+    name: "&b&lВода"
+    rarity: COMMON
+    description:
+      - ""
+      - "<aqua>Брызги воды."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: WATER_DROP
+    shape: LEGS_AURA
+    price:
+      1_day: 3
+      7_days: 19
+
+  grass:
+    enabled: true
+    name: "&a&lТрава"
+    rarity: COMMON
+    description:
+      - ""
+      - "<green>Частицы травы и земли."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: VILLAGER_HAPPY
+    shape: LEGS_AURA
+    price:
+      1_day: 3
+      7_days: 19
+
+  sparks:
+    enabled: true
+    name: "&e&lИскры"
+    rarity: COMMON
+    description:
+      - ""
+      - "<yellow>Обычные искры."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: FIREWORK
+    shape: LEGS_AURA
+    price:
+      1_day: 3
+      7_days: 19
+
+  slime:
+    enabled: true
+    name: "&a&lСлизь"
+    rarity: COMMON
+    description:
+      - ""
+      - "<green>Слизь при прыжке."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: SLIME
+    shape: LEGS_AURA
+    price:
+      1_day: 3
+      7_days: 19
+
+  # Epic
+  lava_ring:
+    enabled: true
+    name: "&c&lКольцо Лавы"
+    rarity: EPIC
+    description:
+      - ""
+      - "<red>Кольцо огня под ногами."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: LAVA
+    shape: LEGS_AURA
+    price:
+      1_day: 15
+      7_days: 95
+
+  frozen:
+    enabled: true
+    name: "&b&lЛедяная Корка"
+    rarity: EPIC
+    description:
+      - ""
+      - "<aqua>Ледяная корка со снежинками."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: SNOWFLAKE
+    shape: LEGS_AURA
+    price:
+      1_day: 15
+      7_days: 95
+
+  runes:
+    enabled: true
+    name: "&5&lРуны"
+    rarity: EPIC
+    description:
+      - ""
+      - "<dark_purple>Магические символы."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: ENCHANTMENT_TABLE
+    shape: LEGS_AURA
+    price:
+      1_day: 15
+      7_days: 95
+
+  shadow:
+    enabled: true
+    name: "&8&lТень"
+    rarity: EPIC
+    description:
+      - ""
+      - "<dark_gray>Темное пятно."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: INK
+    shape: LEGS_AURA
+    price:
+      1_day: 15
+      7_days: 95
+
+  flowers:
+    enabled: true
+    name: "&d&lЦветы"
+    rarity: EPIC
+    description:
+      - ""
+      - "<light_purple>Спавн цветов."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: COMPOSTER
+    shape: LEGS_AURA
+    price:
+      1_day: 15
+      7_days: 95
+
+  # Mythic
+  pentagram:
+    enabled: true
+    name: "&4&lПентаграмма"
+    rarity: MYTHIC
+    description:
+      - ""
+      - "<dark_red>Рисует звезду на полу."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: REDSTONE
+    shape: LEGS_AURA
+    price:
+      1_day: 40
+      7_days: 252
+
+  radar:
+    enabled: true
+    name: "&b&lРадар"
+    rarity: MYTHIC
+    description:
+      - ""
+      - "<aqua>Сканирующий круг."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: SONIC_BOOM
+    shape: LEGS_AURA
+    price:
+      1_day: 40
+      7_days: 252
+
+  shockwave:
+    enabled: true
+    name: "&f&lУдарная Волна"
+    rarity: MYTHIC
+    description:
+      - ""
+      - "<white>Волна расходится от игрока."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: EXPLOSION
+    shape: LEGS_AURA
+    price:
+      1_day: 40
+      7_days: 252
+
+  toxic_puddle:
+    enabled: true
+    name: "&a&lКислотная Лужа"
+    rarity: MYTHIC
+    description:
+      - ""
+      - "<green>Токсичная лужа."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: SLIME
+    particle_secondary: VILLAGER_HAPPY
+    shape: LEGS_AURA
+    price:
+      1_day: 40
+      7_days: 252
+
+  disco_floor:
+    enabled: true
+    name: "&d&lДиско Пол"
+    rarity: MYTHIC
+    description:
+      - ""
+      - "<light_purple>Меняет цвета под ногами."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: REDSTONE
+    shape: LEGS_AURA
+    price:
+      1_day: 40
+      7_days: 252
+
+  # Divine
+  black_hole:
+    enabled: true
+    name: "&8&lЧерная Дыра"
+    rarity: DIVINE
+    description:
+      - ""
+      - "<dark_gray>Частицы затягиваются внутрь."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: PORTAL
+    shape: LEGS_AURA
+    price:
+      1_day: 80
+      7_days: 504
+
+  golden_path:
+    enabled: true
+    name: "&6&lЗолотая Дорога"
+    rarity: DIVINE
+    description:
+      - ""
+      - "<gold>Золотая дорога на 5 секунд."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: FIREWORK
+    shape: TRAIL
+    price:
+      1_day: 80
+      7_days: 504
+
+  nebula:
+    enabled: true
+    name: "&5&lТуманность"
+    rarity: DIVINE
+    description:
+      - ""
+      - "<dark_purple>Космический туман."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: PORTAL
+    particle_secondary: END_ROD
+    shape: LEGS_AURA
+    price:
+      1_day: 80
+      7_days: 504
+
+# Категория 3: Ауры Тела (Body) - Вокруг торса
+body:
+  # Common
+  love:
+    enabled: true
+    name: "&d&lЛюбовь"
+    rarity: COMMON
+    description:
+      - ""
+      - "<light_purple>Сердечки вокруг головы."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: HEART
+    shape: BODY_AURA
+    price:
+      1_day: 4
+      7_days: 25
+
+  music:
+    enabled: true
+    name: "&b&lМузыка"
+    rarity: COMMON
+    description:
+      - ""
+      - "<aqua>Нотки."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: NOTE
+    shape: BODY_AURA
+    price:
+      1_day: 4
+      7_days: 25
+
+  bubble:
+    enabled: true
+    name: "&b&lПузырь"
+    rarity: COMMON
+    description:
+      - ""
+      - "<aqua>Водяной пузырь."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: BUBBLE
+    shape: BODY_AURA
+    price:
+      1_day: 4
+      7_days: 25
+
+  smoke:
+    enabled: true
+    name: "&7&lДымка"
+    rarity: COMMON
+    description:
+      - ""
+      - "<gray>Дымка скрытности."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: SMOKE_NORMAL
+    shape: BODY_AURA
+    price:
+      1_day: 4
+      7_days: 25
+
+  angry:
+    enabled: true
+    name: "&c&lЗлость"
+    rarity: COMMON
+    description:
+      - ""
+      - "<red>Частицы злости."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: VILLAGER_ANGRY
+    shape: BODY_AURA
+    price:
+      1_day: 4
+      7_days: 25
+
+  # Epic
+  helix_red:
+    enabled: true
+    name: "&c&lКрасная Спираль"
+    rarity: EPIC
+    description:
+      - ""
+      - "<red>ДНК спираль красная."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: REDSTONE
+    shape: BODY_AURA
+    price:
+      1_day: 20
+      7_days: 126
+
+  helix_blue:
+    enabled: true
+    name: "&b&lСиняя Спираль"
+    rarity: EPIC
+    description:
+      - ""
+      - "<aqua>ДНК спираль синяя."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: END_ROD
+    shape: BODY_AURA
+    price:
+      1_day: 20
+      7_days: 126
+
+  shield:
+    enabled: true
+    name: "&b&lЩит"
+    rarity: EPIC
+    description:
+      - ""
+      - "<aqua>Сфера из силового поля."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: TOTEM
+    shape: BODY_AURA
+    price:
+      1_day: 20
+      7_days: 126
+
+  tornado:
+    enabled: true
+    name: "&f&lТорнадо"
+    rarity: EPIC
+    description:
+      - ""
+      - "<white>Вихрь ветра вокруг."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: CLOUD
+    shape: BODY_AURA
+    price:
+      1_day: 20
+      7_days: 126
+
+  orbit:
+    enabled: true
+    name: "&e&lОрбита"
+    rarity: EPIC
+    description:
+      - ""
+      - "<yellow>Одинокая звезда летает вокруг."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: END_ROD
+    shape: BODY_AURA
+    price:
+      1_day: 20
+      7_days: 126
+
+  # Mythic
+  solar_system:
+    enabled: true
+    name: "&6&lСолнечная Система"
+    rarity: MYTHIC
+    description:
+      - ""
+      - "<gold>Солнце и 3 планеты крутятся."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: FIREWORK
+    particle_secondary: END_ROD
+    shape: BODY_AURA
+    price:
+      1_day: 45
+      7_days: 284
+
+  necromancer:
+    enabled: true
+    name: "&8&lНекромант"
+    rarity: MYTHIC
+    description:
+      - ""
+      - "<dark_gray>Черепа или души."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: SOUL_FIRE_FLAME
+    shape: BODY_AURA
+    price:
+      1_day: 45
+      7_days: 284
+
+  radioactive:
+    enabled: true
+    name: "&a&lРадиация"
+    rarity: MYTHIC
+    description:
+      - ""
+      - "<green>Знаки радиации."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: VILLAGER_HAPPY
+    shape: BODY_AURA
+    price:
+      1_day: 45
+      7_days: 284
+
+  crystal:
+    enabled: true
+    name: "&b&lКристалл"
+    rarity: MYTHIC
+    description:
+      - ""
+      - "<aqua>Кристаллы льда."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: SNOWFLAKE
+    shape: BODY_AURA
+    price:
+      1_day: 45
+      7_days: 284
+
+  fire_aura:
+    enabled: true
+    name: "&c&lОгненная Аура"
+    rarity: MYTHIC
+    description:
+      - ""
+      - "<red>Игрок горит без урона."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: FLAME
+    shape: BODY_AURA
+    price:
+      1_day: 45
+      7_days: 284
+
+  # Divine
+  time_warp:
+    enabled: true
+    name: "&5&lИскажение Времени"
+    rarity: DIVINE
+    description:
+      - ""
+      - "<dark_purple>Искажение пространства."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: PORTAL
+    particle_secondary: REVERSE_PORTAL
+    shape: BODY_AURA
+    price:
+      1_day: 90
+      7_days: 567
+
+  vesperia_essence:
+    enabled: true
+    name: "<gradient:#9F00FF:#8000FF>&lСущность Vesperia</gradient>"
+    rarity: DIVINE
+    description:
+      - ""
+      - "<gradient:#9F00FF:#8000FF>Плотная фиолетовая аура."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: END_ROD
+    particle_secondary: PORTAL
+    shape: BODY_AURA
+    price:
+      1_day: 90
+      7_days: 567
+
+  ascension:
+    enabled: true
+    name: "&f&lВознесение"
+    rarity: DIVINE
+    description:
+      - ""
+      - "<white>Лучи света бьют вверх."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: GLOW
+    particle_secondary: FLASH
+    shape: BODY_AURA
+    price:
+      1_day: 90
+      7_days: 567
+
+# Категория 4: Линия Следа (Trail) - Хвост при беге
+trail:
+  # Common
+  clouds:
+    enabled: true
+    name: "&f&lОблака"
+    rarity: COMMON
+    description:
+      - ""
+      - "<white>Белые облачка."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: CLOUD
+    shape: TRAIL
+    price:
+      1_day: 3
+      7_days: 19
+
+  breadcrumbs:
+    enabled: true
+    name: "&6&lХлебные Крошки"
+    rarity: COMMON
+    description:
+      - ""
+      - "<gold>Крошки позади."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: BLOCK
+    shape: TRAIL
+    price:
+      1_day: 3
+      7_days: 19
+
+  rain:
+    enabled: true
+    name: "&b&lДождь"
+    rarity: COMMON
+    description:
+      - ""
+      - "<aqua>Дождик позади."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: WATER_DROP
+    shape: TRAIL
+    price:
+      1_day: 3
+      7_days: 19
+
+  ash:
+    enabled: true
+    name: "&7&lПепел"
+    rarity: COMMON
+    description:
+      - ""
+      - "<gray>Пепел."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: WHITE_ASH
+    shape: TRAIL
+    price:
+      1_day: 3
+      7_days: 19
+
+  ink:
+    enabled: true
+    name: "&8&lЧернильный След"
+    rarity: COMMON
+    description:
+      - ""
+      - "<dark_gray>Чернильный след."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: INK
+    shape: TRAIL
+    price:
+      1_day: 3
+      7_days: 19
+
+  # Epic
+  fire_walk:
+    enabled: true
+    name: "&c&lОгненная Поступь"
+    rarity: EPIC
+    description:
+      - ""
+      - "<red>Огонь позади."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: FLAME
+    shape: TRAIL
+    price:
+      1_day: 15
+      7_days: 95
+
+  sparkles:
+    enabled: true
+    name: "&e&lБлеск"
+    rarity: EPIC
+    description:
+      - ""
+      - "<yellow>Магический блеск."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: END_ROD
+    shape: TRAIL
+    price:
+      1_day: 15
+      7_days: 95
+
+  blood:
+    enabled: true
+    name: "&4&lКровь"
+    rarity: EPIC
+    description:
+      - ""
+      - "<dark_red>Капли крови."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: REDSTONE
+    shape: TRAIL
+    price:
+      1_day: 15
+      7_days: 95
+
+  emerald:
+    enabled: true
+    name: "&a&lИзумрудный След"
+    rarity: EPIC
+    description:
+      - ""
+      - "<green>Денежный след."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: VILLAGER_HAPPY
+    shape: TRAIL
+    price:
+      1_day: 15
+      7_days: 95
+
+  snow:
+    enabled: true
+    name: "&f&lСнег"
+    rarity: EPIC
+    description:
+      - ""
+      - "<white>Снежки."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: SNOWFLAKE
+    shape: TRAIL
+    price:
+      1_day: 15
+      7_days: 95
+
+  # Mythic
+  matrix:
+    enabled: true
+    name: "&a&lМатрица"
+    rarity: MYTHIC
+    description:
+      - ""
+      - "<green>Зеленые цифры/символы."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: ENCHANTMENT_TABLE
+    shape: TRAIL
+    price:
+      1_day: 40
+      7_days: 252
+
+  rainbow:
+    enabled: true
+    name: "&d&lРадуга"
+    rarity: MYTHIC
+    description:
+      - ""
+      - "<light_purple>Все цвета радуги."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: REDSTONE
+    shape: TRAIL
+    price:
+      1_day: 40
+      7_days: 252
+
+  void_walk:
+    enabled: true
+    name: "&5&lПоступь Пустоты"
+    rarity: MYTHIC
+    description:
+      - ""
+      - "<dark_purple>Частицы эндер-сундука."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: PORTAL
+    shape: TRAIL
+    price:
+      1_day: 40
+      7_days: 252
+
+  souls:
+    enabled: true
+    name: "&8&lДуши"
+    rarity: MYTHIC
+    description:
+      - ""
+      - "<dark_gray>Лица душ."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: SOUL_FIRE_FLAME
+    shape: TRAIL
+    price:
+      1_day: 40
+      7_days: 252
+
+  hearts:
+    enabled: true
+    name: "&d&lСердца"
+    rarity: MYTHIC
+    description:
+      - ""
+      - "<light_purple>Шлейф любви."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: HEART
+    shape: TRAIL
+    price:
+      1_day: 40
+      7_days: 252
+
+  # Divine
+  starfall:
+    enabled: true
+    name: "&e&lЗвездопад"
+    rarity: DIVINE
+    description:
+      - ""
+      - "<yellow>Падающие звезды остаются."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: FIREWORK
+    particle_secondary: END_ROD
+    shape: TRAIL
+    price:
+      1_day: 80
+      7_days: 504
+
+  nyan:
+    enabled: true
+    name: "&d&lNyan Cat"
+    rarity: DIVINE
+    description:
+      - ""
+      - "<light_purple>Радужный блок."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: REDSTONE
+    shape: TRAIL
+    price:
+      1_day: 80
+      7_days: 504
+
+  reality_break:
+    enabled: true
+    name: "&5&lРазлом Реальности"
+    rarity: DIVINE
+    description:
+      - ""
+      - "<dark_purple>Глитч-эффект."
+    icon:
+      type: PLAYER_HEAD
+      texture: ""
+    particle: PORTAL
+    particle_secondary: REVERSE_PORTAL
+    shape: TRAIL
+    price:
+      1_day: 80
+      7_days: 504
